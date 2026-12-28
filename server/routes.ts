@@ -187,7 +187,7 @@ export async function registerRoutes(
       description: "Fast marketing site with modular sections, analytics hooks, and responsive design.",
       link: "https://mindsky.zubairmuwwakil.com",
       // No repo link: this previously pointed at the bare GitHub profile, not a
-      // repository. See NEEDS-INPUT.md for the correct URL.
+      // repository.
       githubLink: null,
       tags: ["React", "TypeScript", "Design Systems"]
     }

@@ -26,7 +26,7 @@ export type Experience = {
   /**
    * Rendered as a badge beside the role. Several of these roles overlap in time,
    * so the type is what makes the timeline read honestly. Leave undefined rather
-   * than guessing — the badge is simply omitted. See NEEDS-INPUT.md.
+   * than guessing — the badge is simply omitted.
    */
   employmentType?: EmploymentType;
   subtitle?: string;
@@ -70,7 +70,7 @@ export type Project = {
   /**
    * Currently a Google Drive PDF, which search engines cannot index and which
    * breaks if sharing settings change. Slated to become an on-domain
-   * /projects/<slug> page — see NEEDS-INPUT.md item 6.
+   * /projects/<slug> page.
    */
   caseStudyUrl?: string | null;
   tags?: string[] | null;

@@ -4,7 +4,6 @@ description: "Why I started building LLM4LIFE, and what it taught me about conne
 date: 2026-11-12
 tags: [AI Systems, Orchestration, PostgreSQL, Integrations, Data Ownership]
 stack: [Python, PostgreSQL, Neon, Google Tasks, Google Calendar, Cloudflare, Notion]
-repoUrl: https://github.com/zubairmuwwakil/LLM4LIFE
 ---
 
 I've tried a lot of productivity tools.
@@ -37,7 +36,7 @@ It's “what happens if the model creates the task twice, writes to the wrong ap
 
 I started putting more effort into explicit ownership rules, stable identities, authenticated integrations, reconciliation and rollback paths.
 
-The repo's runtime-status notes document live migrations and checks, including moving action state into Neon and preserving contact identities through a provider migration. Those notes also identify unfinished verification work. I think that honesty is important: a migration isn't complete because a script ran once.
+The project's runtime-status notes document live migrations and checks, including moving action state into Neon and preserving contact identities through a provider migration. Those notes also identify unfinished verification work. I think that honesty is important: a migration isn't complete because a script ran once.
 
 ## Why this matters to me
 
@@ -46,5 +45,3 @@ I like AI tools. I use them a lot. But I don't want a system that feels clever i
 I'd rather have a smaller automation I can inspect, reverse and trust.
 
 LLM4LIFE is still evolving, and I wouldn't pretend every part of its roadmap is finished. What it has given me is a clearer way to think about AI systems: **models can help make decisions, but the underlying data needs rules that don't depend on the model getting everything right.**
-
-[Explore LLM4LIFE](https://github.com/zubairmuwwakil/LLM4LIFE)
