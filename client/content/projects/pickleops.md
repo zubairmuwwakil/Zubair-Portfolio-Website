@@ -1,7 +1,7 @@
 ---
 title: "I was running pickleball leagues. Then I built the software I wished we had."
 description: "The story behind Pickleball Social: from spreadsheets and late-night admin to a real platform for clubs, players and organizers."
-date: 2026-11-12
+date: 2026-12-30
 cover: /assets/pickleops-cover.jpg
 coverAlt: "Illustrated pickleball court and club dashboard showing sessions, player ratings and scheduling controls."
 tags: [Product Engineering, Sports Technology, Operations, Reliability, React Native]
@@ -12,94 +12,103 @@ repoLabel: Architecture notes
 repoUrl: https://github.com/zubairmuwwakil/pickleops
 ---
 
-I didn't set out to build a big sports platform.
+The Pickleball Social is a live web and iOS app that runs pickleball programs. I built it because I was the organizer, and the evenings kept breaking.
 
-I was involved in running pickleball programs, and I kept running into the same problems. Someone needed to register another player. A schedule changed. A payment went through but the registration didn't show up. Someone needed a score corrected. The information was spread across spreadsheets, messages and different tools.
+## The problem
 
-A lot of the work wasn't difficult. It was just repetitive.
+A league night is one person holding many small jobs together. Someone has to sign people up, take payments, check players in, balance the groups and record every score.
 
-And I was doing some of it myself, so I knew how frustrating it could be.
+Our information was spread across spreadsheets, messages and tools that didn't agree. When one piece broke, the organizer still owned the whole evening. I was often that organizer.
 
-Eventually I decided to build the software I wished we had.
+## What I built
 
-That became **The Pickleball Social**.
+One app now covers the night from sign-up to final score.
 
-## If you only have two minutes
+- **Organizers** run sign-ups, payments, waitlists and schedules.
+- **Coaches** check people in, make the matches and enter scores on a phone, even with no signal.
+- **Players** book a spot, see their results and follow their rating.
 
-This is a real product, not just a project that looks good in a screenshot. You can [see the public PB Social website](https://www.pbsocial.ca/), [open the iOS listing](https://apps.apple.com/us/app/the-pickleball-social/id6759585852), and inspect the code and tests linked above.
+The first commit was on January 2, 2026. You can [see the site](https://www.pbsocial.ca) or [open the app on the App Store](https://apps.apple.com/us/app/the-pickleball-social/id6759585852). The code is private because real clubs run on it.
 
-The shortest way to understand the engineering is to follow a league-night problem: an organizer needs to keep games running even when the gym's connection drops. The app needs to preserve work, replay it when possible, and make disagreements visible when two edits cannot safely be combined.
+## The system in one picture
 
-## I started with the work, not the tech stack
+The website and the phone app both go through one server before anything reaches the shared record.
 
-Before I thought about frameworks, I looked at what an organizer actually does during a session.
+```diagram
+pb-social-architecture
+```
 
-People register. Someone checks them in. Players need fair groups and matches. Scores get recorded. Results affect ratings. Then everyone needs to know when the next session is happening.
+The website and server run on Next.js, the phone app on React Native. Everything is in TypeScript, with PostgreSQL underneath.
 
-If one piece breaks, the organizer is still responsible for the whole evening.
+## Hard decision 1: two coaches, no signal, two different match lists
 
-I built web tools for the operational side and a mobile experience for people running and joining sessions. I wanted to remove the annoying steps without taking away the organizer's control.
+When two phones disagree, the first list to arrive wins and the second coach is told.
 
-The goal wasn't to make a fancy dashboard. It was to make a busy night at the gym easier.
+A coach can make the night's matches on a phone with no signal. If two coaches do that, both lists reach the server later. By then, players are already on court.
 
-## The hard parts showed up after people started using it
+My early version made things worse. The server rebuilt the matches itself, so it could replace the games people were already playing.
 
-A court isn't an office with perfect Wi-Fi.
+| Option | Why I did or didn't choose it |
+| --- | --- |
+| Count the matches first, then save | Two phones can both count zero, so both lists get saved |
+| Add a one-list-per-night rule to the database | Safe, but it adds a new record to create, clean up and maintain |
+| Run stricter transactions and retry | Safe, but every caller needs retry code |
+| **Lock that one night, count, then save** | **Chosen: safe, small, and no database change** |
 
-Some facilities have weak reception, and scores don't wait for a good connection. I built scoring around local changes and safer synchronization so a reconnect wouldn't quietly overwrite someone else's result.
+Now the server keeps the coach's list exactly as they made it. A PostgreSQL lock covers that one night while it checks and saves. The second phone reads "Matches were already made on another phone".
 
-Then there was match finalization. If somebody taps twice, or a request gets retried, the platform can't apply the rating update twice. I worked on transaction-based finalization and a rating history that can be checked later.
+**What it costs:** the second coach's list is dropped, even if it was the better one. I'd rather show a clash than hide it.
 
-And payments taught me a different lesson. A successful payment screen means very little if the person still isn't registered. I dealt with broken links, failed registrations after payment, and other reports that came directly from the people relying on the product.
+## Hard decision 2: a 10–1 game saved as 1–10
 
-I learned quickly that **shipping the feature is only half the job. The other half is being there when it doesn't work.**
+Fixing one wrong score means replaying only the games it touched.
 
-## A failure case I can explain in code
+A score typed backwards moves four players' ratings the wrong way. Each later game they play builds on the mistake, so changing the score alone isn't enough.
 
-Imagine a coach enters a result with weak Wi-Fi. The request might reach the server even if the reply never gets back to the phone. Blindly retrying as a brand-new action risks doing the work twice.
+| Option | Why I did or didn't choose it |
+| --- | --- |
+| Undo the old change, add the new one | Quick, but wrong as soon as those players have played again |
+| Recalculate the whole league | Exact, but it rewrites everyone's rating to fix one game |
+| **Go back to that game and replay forward** | **Chosen: exact for the players in that game, and it leaves everyone else alone** |
 
-That is why I cared about **stable idempotency keys** on retried mutations. In the public mobile tests, the same key is reused across requests. And when a durable offline action hits a version conflict or validation error, the conflict handling code can capture it for review instead of hiding it behind a generic error message.
+The app stores each player's rating before every rated game. A correction starts there, puts in the right score and replays those players' later games. Fixing it twice changes nothing more. Changing it back restores the original ratings.
 
-This is a more useful engineering conversation than simply saying the app supports offline mode. You can ask me what fails, how that failure is represented, and what a coach sees next.
+The first version had a gap. Two corrections that shared a player could overwrite each other. I closed it an hour later, with a test that failed before the fix and passed after.
 
-## Getting clubs to trust it took work too
+**What it costs:** anyone who later played one of those four keeps the rating they got at the time. The difference is small, and it's written down as a known limit.
 
-I also had to explain the product, demonstrate it and listen to the people who would use it.
+## How I work with AI
 
-One organization tested it with part of its operation for three months before signing an agreement. That was a reminder that trust isn't something you win by showing someone a long list of features.
+AI coding agents are my teammates on this, and I say so. Between January 2 and December 30, 2026, 2,352 of 5,601 commits name one as co-author.
 
-You win it by solving a problem they care about and showing up when they have questions.
+| Who | What they do |
+| --- | --- |
+| **Me** | Pick the problems from real league nights, set the rules, choose between the options, release it, and answer when it breaks |
+| **AI agents** | Draft designs and options, write much of the code and tests, and review risky changes made by a different AI model |
+| **Checks** | Run types, tests and a full build. Every bug fix has to show a test that failed before it and passes after |
 
-I worked with external technical stakeholders on integrations, including DUPR account linking and user-approved match submission. That had its own challenges around identity, consent and verifying results across two different systems.
+Big choices get a short written record: the options, the pick and what it costs. There are 138 so far, and both decisions above come from them.
 
-[Read the DUPR integration story](/projects/dupr-integration/).
+PB Social has one human developer, so changes go straight to the main branch behind those checks. I'm now setting up issues, branches and reviewed pull requests on [ORC, my public project](https://github.com/zubairmuwwakil/agent-orchestrator).
 
-## The numbers are encouraging. They're not the whole story.
+## Results
 
-Based on my operational records and experience:
+People run real league nights on it.
 
-- The platform supported roughly **850 accounts** across company and partner-club operations.
-- Some scheduling jobs that took around **10 minutes** of manual work could be completed in **seconds**.
-- In one tracked group, **16 of 18 players** registered again.
-- I shipped **32 App Store updates since May 2026**, behind **17,000+ automated tests** and seven CI workflows.
-- About **136 unique people** used the production AI assistant after its release around April 2026.
+- **Reach:** about 850 accounts across company and partner-club programs, by my own records in November 2026.
+- **Return:** in one group I tracked, 16 of 18 players signed up again.
+- **Trust:** one organization tried it for three months, then signed an agreement.
+- **Pace:** 32 App Store updates between May 14 and late December 2026.
+- **Safety net:** about 28,900 automated tests, counted on December 30, 2026.
 
-These are approximate, self-reported figures, not independently audited benchmarks. Those repeat sign-ups also came during changes to coaching, communications and program operations, so I don't credit the software alone.
+Nobody has audited these numbers. Coaching and communication improved over the same months, so I don't credit the software alone for people coming back.
 
-What matters to me is that this moved beyond a demo. People used it, had expectations, and gave me real problems to solve.
+## What I'd do differently
 
-## What I'd improve next
+- **Rate the night once, at the end.** I rated games between rounds, so a small typo needed a full replay. The next version rates everything when the night ends.
+- **Race two phones in a test.** The match-list test proves the lock is taken first. It doesn't run two real saves against a real database at once, and it should.
+- **Measure from the first week.** I can count accounts. I can't yet prove how many hours an organizer saves.
 
-I'd like better measurement around registration completion, support issues and how much staff time each workflow saves.
+**The best part is still seeing a coach get through a busy night without thinking about the software.**
 
-I also want stronger evaluation for the retrieval-backed AI assistant. It has real users, but I haven't published formal accuracy or latency benchmarks, and those should come before making bigger claims.
-
-## What I took away
-
-Building Pickleball Social changed how I think about engineering.
-
-I still care about clean architecture, tests and a sensible database design. But I care just as much about whether a coach can get through a session without worrying about the software.
-
-**The best part of building something is seeing it make somebody else's day easier.**
-
-[Why scorekeeping had to work with no signal](/blog/offline-first-sync-on-a-pickleball-court/) · [Explore PB Social](https://www.pbsocial.ca/) · [Read the architecture and the decisions behind it](https://github.com/zubairmuwwakil/pickleops)
+[Why scorekeeping had to work with no signal](/blog/offline-first-sync-on-a-pickleball-court/) · [The DUPR integration story](/projects/dupr-integration/) · [Read the architecture notes](https://github.com/zubairmuwwakil/pickleops)

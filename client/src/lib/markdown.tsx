@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
+import { PbSocialArchitecture } from "@/components/PbSocialArchitecture";
 
 /**
  * A deliberately small markdown renderer.
  *
- * The blog needs headings, paragraphs, lists, code, blockquotes and links — and
- * nothing else. A dependency-free subset keeps the build surface identical to
- * what it was before the blog existed. Output is React elements, never
+ * The site needs headings, paragraphs, lists, code, blockquotes, links, simple
+ * pipe tables and named diagrams (a ```diagram fence) — and nothing else. A
+ * dependency-free subset keeps the build surface identical to what it was
+ * before the blog existed. Output is React elements, never
  * dangerouslySetInnerHTML, so a malformed post can't inject markup.
  */
 
@@ -24,6 +26,16 @@ export type Frontmatter = {
    */
   coverAlt?: string;
 };
+
+/** Hand-drawn figures a page can place with a ```diagram fence holding the name. */
+const DIAGRAMS: Record<string, () => ReactNode> = {
+  "pb-social-architecture": () => <PbSocialArchitecture />,
+};
+
+/** "| a | b |" → ["a", "b"]. Cells can't contain a pipe; nothing here needs one. */
+function tableCells(line: string): string[] {
+  return line.trim().replace(/^\||\|$/g, "").split("|").map((cell) => cell.trim());
+}
 
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---\r?\n?/;
 
@@ -128,9 +140,15 @@ export function renderMarkdown(body: string): ReactNode[] {
     // Fenced code block
     if (line.startsWith("```")) {
       const buffer: string[] = [];
+      const diagramFence = line.trim() === "```diagram";
       i++;
       while (i < lines.length && !lines[i].startsWith("```")) buffer.push(lines[i++]);
       i++; // closing fence
+      const diagram = diagramFence ? DIAGRAMS[buffer.join("").trim()] : undefined;
+      if (diagram) {
+        blocks.push(<div key={`b${key++}`}>{diagram()}</div>);
+        continue;
+      }
       blocks.push(
         <pre
           key={`b${key++}`}
@@ -171,6 +189,42 @@ export function renderMarkdown(body: string): ReactNode[] {
         >
           {renderInline(buffer.join(" "), `b${key}`)}
         </blockquote>,
+      );
+      continue;
+    }
+
+    // Table: a header row, a |---| row, then body rows
+    if (line.startsWith("|") && /^\|[\s:|-]+\|\s*$/.test(lines[i + 1] ?? "")) {
+      const head = tableCells(line);
+      const rows: string[][] = [];
+      i += 2;
+      while (i < lines.length && lines[i].startsWith("|")) rows.push(tableCells(lines[i++]));
+      const k = `b${key++}`;
+      blocks.push(
+        <div key={k} className="my-6 overflow-x-auto rounded-xl border border-border/70">
+          <table className="w-full border-collapse text-left text-sm">
+            <thead className="bg-secondary/60">
+              <tr>
+                {head.map((cell, c) => (
+                  <th key={c} scope="col" className="p-3 font-bold">
+                    {renderInline(cell, `${k}-h${c}`)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {rows.map((row, r) => (
+                <tr key={r} className="border-t border-border/60 align-top">
+                  {row.map((cell, c) => (
+                    <td key={c} className="p-3 leading-relaxed">
+                      {renderInline(cell, `${k}-r${r}c${c}`)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>,
       );
       continue;
     }
