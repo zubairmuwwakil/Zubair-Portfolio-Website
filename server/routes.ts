@@ -134,7 +134,7 @@ export async function registerRoutes(
     },
     {
       company: "Neighbourhood Developing Careers (NDC Trades)",
-      role: "Financial Assistant",
+      role: "Finance Solutions Architect Intern",
       startDate: "Sep 2022",
       endDate: "Jun 2023",
       description: [

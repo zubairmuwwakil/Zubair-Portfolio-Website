@@ -201,7 +201,7 @@ export const experiences: Experience[] = [
   {
     id: 4,
     company: "Neighbourhood Developing Careers (NDC Trades)",
-    role: "Financial Assistant",
+    role: "Finance Solutions Architect Intern",
     employmentType: "Internship",
     subtitle: "Revenue ops · Automation · Dashboards",
     startDate: "Sep 2022",

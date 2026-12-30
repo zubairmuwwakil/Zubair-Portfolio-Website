@@ -70,7 +70,7 @@ Toronto, ON · Jun 2023 – May 2025 · *Assistant Financial Analyst (intern), J
 - Created financial modeling, budgeting, and variance dashboards with built-in guardrails, cutting formula defects by ~30% and surfacing $25K+ in annual operational efficiency gains.
 - Owned finance tooling operations, automated weekly/monthly executive deliverables with SQL and VBA, and authored repeatable operational runbooks.
 
-### Neighbourhood Developing Careers (NDC Trades) — Financial Assistant
+### Neighbourhood Developing Careers (NDC Trades) — Finance Solutions Architect Intern
 Toronto, ON · Sep 2022 – Jun 2023 · Internship
 
 - Automated invoicing and pricing workflows across QuickBooks and Humanity, increasing recurring revenue by ~20% while reducing operational errors.
