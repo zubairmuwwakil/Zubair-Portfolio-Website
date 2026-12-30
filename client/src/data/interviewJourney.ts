@@ -39,7 +39,7 @@ export const interviewJourney: InterviewEntry[] = [
     period: "2026",
     stage: "Offer setback",
     outcome: "Offer ultimately did not become a job",
-    note: "I went through interviews and received an offer. In the end, the opportunity didn't work out. Getting that far and still losing the opportunity was hard in its own way.",
+    note: "I was a software developer apprentice at TELUS from April to October 2026, and a job offer followed. In the end, the offer didn't become a job. Getting that far and still losing the opportunity was hard in its own way.",
   },
   {
     company: "Bloomberg",
