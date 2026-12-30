@@ -136,21 +136,33 @@ export const experiences: Experience[] = [
       "Migrated DUPR account linking from manual lookup to SSO-only authentication to meet the provider's requirements; designed partner/user token flows, encrypted credential storage, refresh and revocation handling, entitlements, and rating webhooks.",
       "Led the DUPR provider integration review through direct technical correspondence, testing instructions, and recorded demonstrations; secured production credentials in July 2026.",
       "Led partner-club demonstrations and onboarding with organizational leaders, offering proof-of-concept trials to address adoption concerns — including a three-month pilot that converted to a signed agreement.",
-      "Promoted from Regional Operations Manager after leadership adopted the platform org-wide."
+      "Promoted from Regional Program Coordinator after leadership adopted the platform org-wide."
+    ].join("\n"),
+  },
+  {
+    id: "telus-apprentice",
+    company: "TELUS",
+    role: "Software Developer Apprentice",
+    subtitle: "SAP · B2B/EDI · SEEBURGER BIS · Cloud migration",
+    startDate: "Apr 2026",
+    endDate: "Oct 2026",
+    description: [
+      "Supported SAP-integrated B2B/EDI integrations on SEEBURGER BIS, maintaining partner data flows and mappings.",
+      "Migrated integration services and code from on-premises environments to the cloud in a company-wide program."
     ].join("\n"),
   },
   {
     id: "elevation-regional-ops",
     company: "Elevation Athletics",
-    role: "Regional Operations Manager",
+    role: "Regional Program Coordinator",
     employmentType: "Part-time",
-    subtitle: "Next.js · TypeScript · PostgreSQL · Glicko-2 ratings",
+    subtitle: "Next.js · TypeScript · PostgreSQL · Ratings",
     startDate: "Sep 2024",
     endDate: "Feb 2026",
     description: [
-      "Built and deployed pbsocial.ca, a multi-tenant Next.js/TypeScript/PostgreSQL platform for session scheduling, registrations, attendance, and reporting; scaled from ~50 to 1,000+ participants.",
-      "Engineered the core match systems: automatic group and match generation, atomic match finalization, and Glicko-2 rating with standings history for reliable competitive play.",
-      "Implemented role-based ops workflows and retention analytics — roster/waitlist automation, check-in tooling — contributing to repeat sign-ups rising from ~20% to ~89% in a tracked cohort (16/18)."
+      "Built and deployed pbsocial.ca, a multi-tenant Next.js/TypeScript/PostgreSQL platform for session scheduling, registrations, attendance, and reporting, with about 850 accounts.",
+      "Engineered the core match systems: automatic group and match generation, atomic match finalization, and ratings with standings history for reliable competitive play.",
+      "Implemented role-based ops workflows and retention analytics — roster/waitlist automation, check-in tooling — and tracked repeat sign-ups: 16 of 18 players in one group registered again."
     ].join("\n"),
   },
   {
@@ -189,7 +201,7 @@ export const experiences: Experience[] = [
   {
     id: 4,
     company: "Neighbourhood Developing Careers (NDC Trades)",
-    role: "Financial Assistant",
+    role: "Finance Solutions Architect Intern",
     employmentType: "Internship",
     subtitle: "Revenue ops · Automation · Dashboards",
     startDate: "Sep 2022",

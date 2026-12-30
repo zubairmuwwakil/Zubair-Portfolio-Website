@@ -151,10 +151,9 @@ export default function Story() {
             <p className="text-foreground/80">
               The group feature grew into recurring play groups, member management,
               host tools, and ways to find substitutes. It's part of an app that has
-              shipped 29 App Store releases since March 2026, serving around 850
-              accounts and more than 1,000 players, behind 17,000+ automated tests
-              and seven CI workflows. You can see the early work in the repository,
-              not just read about it here.
+              shipped 32 App Store updates since May 2026, serving around 850
+              accounts, behind 17,000+ automated tests and seven CI workflows. You can
+              see the early work in the repository, not just read about it here.
             </p>
             <div className="mt-4 flex flex-wrap gap-x-6 gap-y-3">
               <a

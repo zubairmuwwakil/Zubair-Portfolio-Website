@@ -99,15 +99,25 @@ export async function registerRoutes(
       ].join("\n")
     },
     {
+      company: "TELUS",
+      role: "Software Developer Apprentice",
+      startDate: "Apr 2026",
+      endDate: "Oct 2026",
+      description: [
+        "Supported SAP-integrated B2B/EDI integrations on SEEBURGER BIS, maintaining partner data flows and mappings.",
+        "Migrated integration services and code from on-premises environments to the cloud in a company-wide program."
+      ].join("\n")
+    },
+    {
       company: "Elevation Athletics",
-      role: "Regional Operations Manager",
+      role: "Regional Program Coordinator",
       startDate: "Sep 2024",
       endDate: "Feb 2026",
       description: [
-        "Tech: Next.js, TypeScript, PostgreSQL, Glicko-2 ratings.",
-        "Built and deployed pbsocial.ca, a multi-tenant platform for session scheduling, registrations, attendance, and reporting; scaled from ~50 to 1,000+ participants.",
-        "Engineered the core match systems: automatic group and match generation, atomic match finalization, and Glicko-2 rating with standings history.",
-        "Implemented role-based ops workflows and retention analytics, contributing to repeat sign-ups rising from ~20% to ~89% in a tracked cohort."
+        "Tech: Next.js, TypeScript, PostgreSQL, ratings.",
+        "Built and deployed pbsocial.ca, a multi-tenant platform for session scheduling, registrations, attendance, and reporting, with about 850 accounts.",
+        "Engineered the core match systems: automatic group and match generation, atomic match finalization, and ratings with standings history.",
+        "Implemented role-based ops workflows and retention analytics, and tracked repeat sign-ups: 16 of 18 players in one group registered again."
       ].join("\n")
     },
     {
@@ -124,7 +134,7 @@ export async function registerRoutes(
     },
     {
       company: "Neighbourhood Developing Careers (NDC Trades)",
-      role: "Financial Assistant",
+      role: "Finance Solutions Architect Intern",
       startDate: "Sep 2022",
       endDate: "Jun 2023",
       description: [

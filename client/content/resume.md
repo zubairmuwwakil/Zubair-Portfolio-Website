@@ -4,7 +4,7 @@ description: Full-Stack Software Engineer in Brooklyn, NY — Java/Spring Boot, 
 date: 2026-08-18
 ---
 
-Full-Stack Software Engineer with experience across Java/Spring Boot, Python, TypeScript, Swift, and .NET, building data-driven products with strong API design, production reliability, and modern AI-assisted engineering. Proven track record shipping mobile products to the App Store across 29 releases, architecting autonomous coding-agent orchestrators, designing high-throughput data pipelines, and optimizing database performance in PostgreSQL and SQL Server.
+Full-Stack Software Engineer with experience across Java/Spring Boot, Python, TypeScript, Swift, and .NET, building data-driven products with strong API design, production reliability, and modern AI-assisted engineering. Proven track record shipping mobile products to the App Store, with 32 updates since May 2026, architecting autonomous coding-agent orchestrators, designing high-throughput data pipelines, and optimizing database performance in PostgreSQL and SQL Server.
 
 Brooklyn, NY · U.S. & Canadian citizen — no sponsorship required · Computer Science undergraduate, Ontario Tech University (expected April 2028)
 
@@ -37,18 +37,24 @@ Remote · Aug 2025 – Present · Contract
 - Deliver releases safely with unit and integration tests plus data integrity validation, preventing regressions and keeping deployments repeatable.
 
 ### Elevation Athletics — Software Engineer, Multi Regional
-Whitby, ON · Feb 2026 – Present · Part-time · *Promoted from Regional Operations Manager*
+Whitby, ON · Feb 2026 – Present · Part-time · *Promoted from Regional Program Coordinator*
 
 - Migrated DUPR account linking from manual lookup to SSO-only authentication to meet the provider's requirements; designed partner/user token flows, encrypted credential storage, refresh and revocation handling, entitlements, and rating webhooks.
 - Led the DUPR provider integration review through direct technical correspondence, testing instructions, and recorded demonstrations; secured production credentials in July 2026.
 - Led partner-club demonstrations and onboarding with organizational leaders, offering proof-of-concept trials to address adoption concerns — including a three-month pilot that converted to a signed agreement.
 
-### Elevation Athletics — Regional Operations Manager
+### TELUS — Software Developer Apprentice
+Apr 2026 – Oct 2026
+
+- Supported SAP-integrated B2B/EDI integrations on SEEBURGER BIS, maintaining partner data flows and mappings.
+- Migrated integration services and code from on-premises environments to the cloud in a company-wide program.
+
+### Elevation Athletics — Regional Program Coordinator
 Whitby, ON · Sep 2024 – Feb 2026 · Part-time
 
-- Built and deployed pbsocial.ca, a multi-tenant Next.js/TypeScript/PostgreSQL platform for session scheduling, registrations, attendance, and reporting; scaled from ~50 to 1,000+ active participants.
-- Engineered core match systems: automatic skill-balanced group and match generation, atomic single-transaction match finalization, and pure-function Glicko-2 ratings with audit history.
-- Implemented role-based ops workflows and retention analytics — roster/waitlist automation, check-in tooling — contributing to repeat sign-ups rising from ~20% to ~89% in a tracked cohort.
+- Built and deployed pbsocial.ca, a multi-tenant Next.js/TypeScript/PostgreSQL platform for session scheduling, registrations, attendance, and reporting, with about 850 accounts.
+- Engineered core match systems: automatic skill-balanced group and match generation, atomic single-transaction match finalization, and pure-function ratings with audit history.
+- Implemented role-based ops workflows and retention analytics — roster/waitlist automation, check-in tooling — and tracked repeat sign-ups: 16 of 18 players in one group registered again.
 
 ### Elevation Athletics — District Operations Manager
 Whitby, ON · Sep 2023 – Sep 2024 · Part-time · *Promoted from Sports Instructor (Mar 2023)*
@@ -64,7 +70,7 @@ Toronto, ON · Jun 2023 – May 2025 · *Assistant Financial Analyst (intern), J
 - Created financial modeling, budgeting, and variance dashboards with built-in guardrails, cutting formula defects by ~30% and surfacing $25K+ in annual operational efficiency gains.
 - Owned finance tooling operations, automated weekly/monthly executive deliverables with SQL and VBA, and authored repeatable operational runbooks.
 
-### Neighbourhood Developing Careers (NDC Trades) — Financial Assistant
+### Neighbourhood Developing Careers (NDC Trades) — Finance Solutions Architect Intern
 Toronto, ON · Sep 2022 – Jun 2023 · Internship
 
 - Automated invoicing and pricing workflows across QuickBooks and Humanity, increasing recurring revenue by ~20% while reducing operational errors.
@@ -85,7 +91,7 @@ Python 3.12, Typer, Pydantic, Claude Code CLI, Subprocess Execution, Git
 ### The Pickleball Social — Club Operations Platform
 Next.js (App Router), React Native, TypeScript, Prisma, PostgreSQL, iOS · [App Store](https://apps.apple.com/us/app/the-pickleball-social/id6759585852) · [Case study](/projects/pickleops/)
 
-- Shipped a club-management platform (Next.js web app for organizers + React Native iOS client on the App Store) maintained through 29 App Store releases since March 2026, behind 17,000+ automated tests and seven CI workflows.
+- Shipped a club-management platform (Next.js web app for organizers + React Native iOS client on the App Store) maintained through 32 App Store updates since May 2026, behind 17,000+ automated tests and seven CI workflows.
 - Architected offline-first sync with version-based conflict resolution and client-generated operation IDs, allowing organizers to score matches on courts with zero cellular signal.
 - Implemented atomic match finalization inside a single database transaction boundary, closing race conditions, duplicate clicks, and retry-induced rating corruption.
 - Integrated DUPR single sign-on with opt-in match write-back and Bluetooth proximity discovery behind explicit user consent gates.
